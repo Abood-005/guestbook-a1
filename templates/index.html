@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Event Guestbook</title>
+</head>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body>
+    <h1>Community Event Guestbook</h1>
+    <p class="sub">leave a message for the organizers and other visitors.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('sign') }}" method="post">
+        <input name="name" placeholder="Your name" maxlength="50" required>
+        <textarea name="message" placeholder="Your message" maxlength="500" rows="4" required></textarea>
+        <button type="submit">Sign the guestbook</button>
+    </form> 
+
+    {% for entry in entries %}
+        <div class="entry">
+            <strong>{{ entry.name }}</strong>
+            <span class="meta">{{ entry.created_at }}</span>
+            <p>{{ entry.message }}</p>
+        </div>
+        {% else %}
+        <p>No messages yet. Be the first to sign!</p>
+        {% endfor %}
+
+        <footer>
+            Page generated at {{ server_time }} | {{ entries|length }} messages shown
+        </footer>
+</body>
+</html>
